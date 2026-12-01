@@ -22,5 +22,11 @@ RESULT=$($PSQL "SELECT e.atomic_number, e.name, e.symbol, t.type, p.atomic_mass,
   JOIN types t USING(type_id)
   WHERE $CONDITION")
 
+if [[ -z $RESULT ]]
+then
+  echo "I could not find that element in the database."
+  exit
+fi
+
 IFS='|' read NUM NAME SYMBOL TYPE MASS MELT BOIL <<< "$RESULT"
 echo "The element with atomic number $NUM is $NAME ($SYMBOL). It's a $TYPE, with a mass of $MASS amu. $NAME has a melting point of $MELT celsius and a boiling point of $BOIL celsius."
