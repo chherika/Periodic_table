@@ -11,6 +11,8 @@ fi
 if [[ $1 =~ ^[0-9]+$ ]]
 then
   CONDITION="e.atomic_number = $1"
+else
+  CONDITION="e.symbol = '$1' OR e.name = '$1'"
 fi
 
 RESULT=$($PSQL "SELECT e.atomic_number, e.name, e.symbol, t.type, p.atomic_mass,
